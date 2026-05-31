@@ -55,7 +55,7 @@ export default function CheckoutPage() {
       customerName: "",
       account: "",
       gateway: "",
-      amount: "29.99",
+      amount: "0.01",
       currency: "USD",
     },
   });
