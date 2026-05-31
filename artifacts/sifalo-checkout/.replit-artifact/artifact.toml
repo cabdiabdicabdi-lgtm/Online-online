@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Sifalo Pay Checkout"
+version = "1.0.0"
+id = "artifacts/sifalo-checkout"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18213
+
+[services.development]
+run = "pnpm --filter @workspace/sifalo-checkout run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/sifalo-checkout", "run", "build" ]
+publicDir = "artifacts/sifalo-checkout/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18213"
+BASE_PATH = "/"

@@ -18,3 +18,23 @@ expertMode = true
 [postMerge]
 path = "scripts/post-merge.sh"
 timeoutMs = 20000
+
+[[ports]]
+localPort = 8080
+externalPort = 80
+
+[[ports]]
+localPort = 8081
+externalPort = 8081
+
+[[ports]]
+localPort = 18213
+externalPort = 3000
+
+[userenv]
+
+[userenv.shared]
+SIFALO_USERNAME = "AfkUMpVFH"
+SIFALO_API_URL = "https://api.sifalopay.com/gateway/"
+SIFALO_API_KEY = "e13380062576d1badceca927a5d09c3edf7f4bf9"
+FILE_DELIVERY_SECRET = "sifalo_delivery_secret_2026_secure_key"
