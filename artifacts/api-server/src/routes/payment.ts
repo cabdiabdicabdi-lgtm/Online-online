@@ -67,6 +67,8 @@ router.post("/payment/initiate", async (req, res) => {
         amount,
         currency,
         order_id: orderId,
+        merchant_display_name: productName,
+        description: `Purchase of ${productName} – Order #${orderId}`,
       }),
     });
 
