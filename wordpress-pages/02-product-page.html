@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultimate Business Plan Guide — Sifalo Pay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sp-primary:#2563eb;--sp-primary-dark:#1d4ed8;--sp-primary-light:#60a5fa;--sp-primary-bg:#eff6ff;--sp-primary-border:#bfdbfe;
+  --sp-success:#16a34a;--sp-success-dark:#15803d;--sp-success-bg:#f0fdf4;--sp-success-border:#bbf7d0;--sp-success-text:#166534;
+  --sp-amber:#f59e0b;--sp-danger:#ef4444;
+  --sp-gray-50:#f8fafc;--sp-gray-100:#f1f5f9;--sp-gray-200:#e2e8f0;--sp-gray-300:#cbd5e1;--sp-gray-400:#94a3b8;
+  --sp-gray-500:#64748b;--sp-gray-600:#475569;--sp-gray-700:#374151;--sp-gray-800:#1e293b;--sp-gray-900:#0f172a;--sp-gray-950:#020617;
+  --sp-surface:#ffffff;--sp-bg:#f8fafc;
+  --sp-font:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  --sp-shadow-sm:0 2px 8px rgba(0,0,0,0.06);--sp-shadow-md:0 4px 16px rgba(37,99,235,0.08);
+  --sp-shadow-lg:0 8px 24px rgba(37,99,235,0.10);--sp-shadow-xl:0 20px 40px rgba(37,99,235,0.10);
+  --sp-shadow-blue:0 6px 20px rgba(37,99,235,0.30);--sp-shadow-green:0 8px 24px rgba(22,163,74,0.25);
+  --sp-radius-sm:8px;--sp-radius-md:10px;--sp-radius-lg:12px;--sp-radius-xl:14px;--sp-radius-2xl:16px;--sp-radius-3xl:24px;--sp-radius-full:9999px;
+  --sp-nav-height:64px;--sp-transition:all 0.2s ease;--sp-max-width:1200px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--sp-font);background:var(--sp-bg);color:var(--sp-gray-900);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;}
+a{color:inherit;text-decoration:none;}
+.container{max-width:var(--sp-max-width);margin:0 auto;padding:0 24px;}
+
+/* NAV */
+.sp-nav{position:sticky;top:0;z-index:100;height:var(--sp-nav-height);background:rgba(255,255,255,0.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--sp-gray-200);display:flex;align-items:center;}
+.sp-nav .container{display:flex;align-items:center;justify-content:space-between;width:100%;}
+.sp-logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--sp-gray-900);}
+.sp-logo-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--sp-primary),var(--sp-primary-dark));border-radius:var(--sp-radius-sm);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(37,99,235,0.30);}
+.sp-logo-icon svg{width:20px;height:20px;fill:white;}
+.sp-nav-links{display:flex;align-items:center;gap:32px;list-style:none;}
+.sp-nav-links a{font-size:14px;font-weight:500;color:var(--sp-gray-600);transition:var(--sp-transition);}
+.sp-nav-links a:hover{color:var(--sp-primary);}
+.sp-nav-actions{display:flex;align-items:center;gap:12px;}
+.sp-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--sp-font);font-size:14px;font-weight:600;border:none;cursor:pointer;text-decoration:none;transition:var(--sp-transition);white-space:nowrap;border-radius:var(--sp-radius-sm);padding:10px 20px;line-height:1;}
+.sp-btn-primary{background:var(--sp-primary);color:#fff;box-shadow:0 2px 8px rgba(37,99,235,0.25);}
+.sp-btn-primary:hover{background:var(--sp-primary-dark);transform:translateY(-1px);box-shadow:var(--sp-shadow-blue);color:#fff;}
+.sp-btn-outline{background:transparent;color:var(--sp-gray-700);border:1.5px solid var(--sp-gray-200);}
+.sp-btn-outline:hover{border-color:var(--sp-primary);color:var(--sp-primary);}
+.sp-btn-success{background:var(--sp-success);color:#fff;font-weight:700;box-shadow:var(--sp-shadow-green);}
+.sp-btn-success:hover{background:var(--sp-success-dark);transform:translateY(-1px);color:#fff;}
+.sp-btn-lg{padding:14px 28px;font-size:16px;border-radius:var(--sp-radius-md);}
+.sp-btn-xl{padding:18px 36px;font-size:18px;font-weight:700;border-radius:var(--sp-radius-lg);}
+.sp-btn-full{width:100%;}
+
+/* BREADCRUMB */
+.sp-breadcrumb-bar{background:var(--sp-surface);border-bottom:1px solid var(--sp-gray-100);padding:14px 0;}
+.sp-breadcrumb{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sp-gray-400);}
+.sp-breadcrumb a{color:var(--sp-gray-400);transition:var(--sp-transition);}
+.sp-breadcrumb a:hover{color:var(--sp-primary);}
+.sp-breadcrumb-sep{color:var(--sp-gray-300);}
+.sp-breadcrumb-current{color:var(--sp-gray-900);font-weight:600;}
+
+/* PRODUCT LAYOUT */
+.sp-product-layout{display:grid;grid-template-columns:1fr 380px;gap:48px;padding:48px 0 80px;align-items:start;}
+
+/* PRODUCT GALLERY */
+.sp-product-main-img{background:linear-gradient(135deg,#3b82f6,#6366f1);border-radius:var(--sp-radius-2xl);height:340px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;position:relative;}
+.sp-product-main-img svg{width:72px;height:72px;color:rgba(255,255,255,0.9);}
+.sp-product-main-badge{position:absolute;top:20px;left:20px;}
+.sp-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:4px 10px;border-radius:var(--sp-radius-full);border:1px solid;white-space:nowrap;}
+.badge-bestseller{background:#fef3c7;color:#92400e;border-color:#fde68a;}
+.sp-product-thumbs{display:flex;gap:12px;}
+.sp-thumb{width:80px;height:60px;border-radius:var(--sp-radius-md);border:2px solid var(--sp-gray-200);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--sp-transition);}
+.sp-thumb:hover,.sp-thumb.active{border-color:var(--sp-primary);}
+.sp-thumb svg{width:24px;height:24px;color:var(--sp-gray-400);}
+
+/* PRODUCT INFO */
+.sp-product-info{margin-bottom:32px;}
+.sp-product-category-tag{font-size:11px;font-weight:700;color:var(--sp-primary);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px;}
+.sp-product-title{font-size:clamp(22px,3vw,32px);font-weight:800;color:var(--sp-gray-900);letter-spacing:-0.5px;line-height:1.2;margin-bottom:12px;}
+.sp-product-rating-row{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap;}
+.sp-stars{color:var(--sp-amber);font-size:16px;}
+.sp-rating-count{font-size:13px;color:var(--sp-gray-500);}
+.sp-product-author{font-size:13px;color:var(--sp-gray-500);}
+.sp-product-author strong{color:var(--sp-gray-900);}
+.sp-divider{border:none;border-top:1px solid var(--sp-gray-200);margin:24px 0;}
+.sp-product-description{font-size:15px;color:var(--sp-gray-600);line-height:1.7;margin-bottom:24px;}
+
+/* WHAT'S INCLUDED */
+.sp-includes-title{font-size:15px;font-weight:700;color:var(--sp-gray-900);margin-bottom:14px;}
+.sp-includes-list{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.sp-includes-list li{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--sp-gray-600);}
+.sp-check{width:20px;height:20px;border-radius:50%;background:var(--sp-success-bg);border:1px solid var(--sp-success-border);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+.sp-check svg{width:12px;height:12px;color:var(--sp-success);}
+
+/* TABS */
+.sp-tabs{display:flex;gap:0;border-bottom:2px solid var(--sp-gray-200);margin-bottom:32px;}
+.sp-tab{padding:12px 24px;font-size:14px;font-weight:600;color:var(--sp-gray-500);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:var(--sp-transition);}
+.sp-tab.active{color:var(--sp-primary);border-bottom-color:var(--sp-primary);}
+.sp-tab:hover:not(.active){color:var(--sp-gray-700);}
+
+/* REVIEWS */
+.sp-review{padding:20px 0;border-bottom:1px solid var(--sp-gray-100);}
+.sp-review:last-child{border-bottom:none;}
+.sp-review-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:8px;}
+.sp-reviewer{display:flex;align-items:center;gap:10px;}
+.sp-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--sp-primary),var(--sp-primary-dark));display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0;}
+.sp-reviewer-name{font-size:14px;font-weight:700;color:var(--sp-gray-900);}
+.sp-reviewer-date{font-size:12px;color:var(--sp-gray-400);}
+.sp-review-text{font-size:14px;color:var(--sp-gray-600);line-height:1.6;}
+
+/* STICKY SIDEBAR */
+.sp-sidebar{position:sticky;top:calc(var(--sp-nav-height) + 16px);}
+.sp-price-card{background:var(--sp-surface);border:1px solid var(--sp-gray-200);border-radius:var(--sp-radius-2xl);padding:28px;box-shadow:var(--sp-shadow-lg);}
+.sp-price-row{display:flex;align-items:baseline;gap:10px;margin-bottom:6px;}
+.sp-price-main{font-size:36px;font-weight:800;color:var(--sp-gray-900);}
+.sp-price-original{font-size:16px;color:var(--sp-gray-400);text-decoration:line-through;}
+.sp-price-discount{font-size:13px;font-weight:700;color:var(--sp-success);background:var(--sp-success-bg);border:1px solid var(--sp-success-border);padding:2px 8px;border-radius:var(--sp-radius-full);}
+.sp-price-note{font-size:12px;color:var(--sp-gray-400);margin-bottom:20px;}
+.sp-sidebar-cta{display:flex;flex-direction:column;gap:10px;margin-bottom:20px;}
+.sp-features-mini{display:flex;flex-direction:column;gap:8px;margin-top:20px;}
+.sp-feature-mini-item{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--sp-gray-600);}
+.sp-feature-mini-item svg{width:16px;height:16px;color:var(--sp-success);flex-shrink:0;}
+.sp-guarantee{background:var(--sp-success-bg);border:1px solid var(--sp-success-border);border-radius:var(--sp-radius-lg);padding:14px;margin-top:20px;display:flex;align-items:flex-start;gap:10px;}
+.sp-guarantee svg{width:20px;height:20px;color:var(--sp-success);flex-shrink:0;margin-top:1px;}
+.sp-guarantee-text{font-size:12px;color:var(--sp-success-text);line-height:1.5;}
+.sp-guarantee-text strong{font-weight:700;}
+
+/* STATS STRIP */
+.sp-stat-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--sp-gray-200);border:1px solid var(--sp-gray-200);border-radius:var(--sp-radius-lg);overflow:hidden;margin-top:20px;}
+.sp-stat-box{background:var(--sp-surface);padding:14px 10px;text-align:center;}
+.sp-stat-num{font-size:18px;font-weight:800;color:var(--sp-gray-900);}
+.sp-stat-label{font-size:11px;color:var(--sp-gray-400);margin-top:2px;}
+
+/* RELATED */
+.sp-related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.sp-related-card{background:var(--sp-surface);border:1px solid var(--sp-gray-200);border-radius:var(--sp-radius-xl);overflow:hidden;transition:var(--sp-transition);}
+.sp-related-card:hover{transform:translateY(-4px);box-shadow:var(--sp-shadow-lg);}
+.sp-related-thumb{height:120px;display:flex;align-items:center;justify-content:center;}
+.sp-related-thumb svg{width:36px;height:36px;color:rgba(255,255,255,0.9);}
+.sp-related-body{padding:14px;}
+.sp-related-title{font-size:14px;font-weight:700;color:var(--sp-gray-900);margin-bottom:4px;line-height:1.3;}
+.sp-related-price{font-size:16px;font-weight:800;color:var(--sp-gray-900);}
+
+/* FOOTER */
+.sp-footer{background:var(--sp-gray-950);color:var(--sp-gray-400);padding:32px 24px;margin-top:0;}
+.sp-footer-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:12px;color:var(--sp-gray-400);max-width:var(--sp-max-width);margin:0 auto;}
+.sp-footer a{color:var(--sp-gray-400);transition:var(--sp-transition);}
+.sp-footer a:hover{color:#fff;}
+
+/* RESPONSIVE */
+@media(max-width:1024px){.sp-product-layout{grid-template-columns:1fr;}.sp-sidebar{position:static;}}
+@media(max-width:768px){.sp-nav-links{display:none;}.sp-related-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:480px){.sp-related-grid{grid-template-columns:1fr;}.sp-stat-strip{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="sp-nav">
+  <div class="container">
+    <a href="01-homepage.html" class="sp-logo">
+      <div class="sp-logo-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+      Sifalo Pay
+    </a>
+    <ul class="sp-nav-links">
+      <li><a href="01-homepage.html">Products</a></li>
+      <li><a href="#">Categories</a></li>
+      <li><a href="#">Pricing</a></li>
+    </ul>
+    <div class="sp-nav-actions">
+      <a href="05-customer-dashboard.html" class="sp-btn sp-btn-outline">Dashboard</a>
+      <a href="03-checkout-page.html" class="sp-btn sp-btn-primary">Buy Now</a>
+    </div>
+  </div>
+</nav>
+
+<!-- BREADCRUMB -->
+<div class="sp-breadcrumb-bar">
+  <div class="container">
+    <div class="sp-breadcrumb">
+      <a href="01-homepage.html">Home</a>
+      <span class="sp-breadcrumb-sep">/</span>
+      <a href="#">eBooks</a>
+      <span class="sp-breadcrumb-sep">/</span>
+      <span class="sp-breadcrumb-current">Ultimate Business Plan Guide</span>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCT CONTENT -->
+<div class="container">
+  <div class="sp-product-layout">
+
+    <!-- LEFT COLUMN -->
+    <div class="sp-left-col">
+
+      <!-- Gallery -->
+      <div class="sp-product-main-img">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        <span class="sp-badge badge-bestseller sp-product-main-badge">⭐ Bestseller</span>
+      </div>
+      <div class="sp-product-thumbs">
+        <div class="sp-thumb active" style="background:#eff6ff;"><svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><path d="M9 12h6m-6 4h6"/></svg></div>
+        <div class="sp-thumb" style="background:#f0fdf4;"><svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg></div>
+        <div class="sp-thumb" style="background:#fdf4ff;"><svg viewBox="0 0 24 24" fill="none" stroke="#9333ea" stroke-width="2"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg></div>
+      </div>
+
+      <hr class="sp-divider">
+
+      <!-- Product Info -->
+      <div class="sp-product-info">
+        <div class="sp-product-category-tag">📚 eBook & Guide</div>
+        <h1 class="sp-product-title">Ultimate Business Plan Guide 2024</h1>
+        <div class="sp-product-rating-row">
+          <span class="sp-stars">★★★★★</span>
+          <span class="sp-rating-count">4.9 (312 reviews)</span>
+          <span class="sp-product-author">by <strong>Sifalo Academy</strong></span>
+        </div>
+        <p class="sp-product-description">
+          A comprehensive, actionable guide to writing a winning business plan for the East African market. Whether you're launching a startup, seeking investors, or applying for a business loan — this guide walks you through every section with real examples, templates, and proven frameworks.
+        </p>
+        <p class="sp-product-description">
+          Updated for 2024 with the latest market trends, government regulations, and investment opportunities in Somalia, Djibouti, and Ethiopia.
+        </p>
+      </div>
+
+      <!-- Tabs -->
+      <div class="sp-tabs">
+        <div class="sp-tab active">Overview</div>
+        <div class="sp-tab">What's Included</div>
+        <div class="sp-tab">Reviews</div>
+      </div>
+
+      <!-- What's Included -->
+      <div style="margin-bottom:40px;">
+        <p class="sp-includes-title">What you'll get:</p>
+        <ul class="sp-includes-list">
+          <li>
+            <div class="sp-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
+            148-page comprehensive PDF guide (updated for 2024)
+          </li>
+          <li>
+            <div class="sp-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
+            12 editable business plan templates (Word & PDF formats)
+          </li>
+          <li>
+            <div class="sp-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
+            Financial projection spreadsheets (Excel & Google Sheets)
+          </li>
+          <li>
+            <div class="sp-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
+            Market research framework for East African markets
+          </li>
+          <li>
+            <div class="sp-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
+            5 real case studies from successful local businesses
+          </li>
+          <li>
+            <div class="sp-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
+            Lifetime access & free future updates
+          </li>
+        </ul>
+      </div>
+
+      <!-- Reviews Section -->
+      <div>
+        <h3 style="font-size:18px;font-weight:800;margin-bottom:8px;color:var(--sp-gray-900);">Customer Reviews</h3>
+        <div style="display:flex;align-items:center;gap:16px;margin-bottom:24px;flex-wrap:wrap;">
+          <div style="text-align:center;">
+            <div style="font-size:48px;font-weight:800;color:var(--sp-gray-900);line-height:1;">4.9</div>
+            <div style="color:var(--sp-amber);font-size:20px;">★★★★★</div>
+            <div style="font-size:12px;color:var(--sp-gray-400);margin-top:4px;">312 reviews</div>
+          </div>
+          <div style="flex:1;min-width:200px;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+              <div style="font-size:12px;color:var(--sp-gray-500);width:16px;">5★</div>
+              <div style="flex:1;background:var(--sp-gray-200);border-radius:99px;height:6px;overflow:hidden;"><div style="width:88%;height:100%;background:var(--sp-amber);border-radius:99px;"></div></div>
+              <div style="font-size:12px;color:var(--sp-gray-400);">88%</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+              <div style="font-size:12px;color:var(--sp-gray-500);width:16px;">4★</div>
+              <div style="flex:1;background:var(--sp-gray-200);border-radius:99px;height:6px;overflow:hidden;"><div style="width:9%;height:100%;background:var(--sp-amber);border-radius:99px;"></div></div>
+              <div style="font-size:12px;color:var(--sp-gray-400);">9%</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+              <div style="font-size:12px;color:var(--sp-gray-500);width:16px;">3★</div>
+              <div style="flex:1;background:var(--sp-gray-200);border-radius:99px;height:6px;overflow:hidden;"><div style="width:3%;height:100%;background:var(--sp-amber);border-radius:99px;"></div></div>
+              <div style="font-size:12px;color:var(--sp-gray-400);">3%</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sp-review">
+          <div class="sp-review-header">
+            <div class="sp-reviewer">
+              <div class="sp-avatar">AH</div>
+              <div>
+                <div class="sp-reviewer-name">Ahmed Hassan</div>
+                <div class="sp-reviewer-date">November 12, 2024</div>
+              </div>
+            </div>
+            <span style="color:var(--sp-amber);">★★★★★</span>
+          </div>
+          <div class="sp-review-text">This guide is exactly what I needed. The templates alone are worth 10x the price. I used it to write my business plan for a restaurant and got the loan approved. Paid instantly with eDahab and downloaded in seconds!</div>
+        </div>
+
+        <div class="sp-review">
+          <div class="sp-review-header">
+            <div class="sp-reviewer">
+              <div class="sp-avatar" style="background:linear-gradient(135deg,#10b981,#0d9488);">FA</div>
+              <div>
+                <div class="sp-reviewer-name">Fatuma Ali</div>
+                <div class="sp-reviewer-date">October 28, 2024</div>
+              </div>
+            </div>
+            <span style="color:var(--sp-amber);">★★★★★</span>
+          </div>
+          <div class="sp-review-text">Very detailed and practical. The case studies of East African businesses made it so relatable. Best purchase I've made this year. The download link worked immediately after Waafi payment.</div>
+        </div>
+
+        <div class="sp-review">
+          <div class="sp-review-header">
+            <div class="sp-reviewer">
+              <div class="sp-avatar" style="background:linear-gradient(135deg,#8b5cf6,#7c3aed);">MN</div>
+              <div>
+                <div class="sp-reviewer-name">Mohammed Nur</div>
+                <div class="sp-reviewer-date">October 15, 2024</div>
+              </div>
+            </div>
+            <span style="color:var(--sp-amber);">★★★★★</span>
+          </div>
+          <div class="sp-review-text">I was skeptical at first but this is genuinely excellent content. The financial projection spreadsheets saved me hours of work. Very recommended for any aspiring entrepreneur in the region.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT SIDEBAR -->
+    <div class="sp-sidebar">
+      <div class="sp-price-card">
+        <div class="sp-price-row">
+          <span class="sp-price-main">$29</span>
+          <span class="sp-price-original">$49</span>
+          <span class="sp-price-discount">41% OFF</span>
+        </div>
+        <div class="sp-price-note">⏰ Limited time offer — ends in 3 days</div>
+
+        <div class="sp-sidebar-cta">
+          <a href="03-checkout-page.html" class="sp-btn sp-btn-success sp-btn-full sp-btn-lg">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            Buy Now — Instant Download
+          </a>
+          <a href="#" class="sp-btn sp-btn-outline sp-btn-full">Add to Wishlist</a>
+        </div>
+
+        <div class="sp-stat-strip">
+          <div class="sp-stat-box">
+            <div class="sp-stat-num">312</div>
+            <div class="sp-stat-label">Sales</div>
+          </div>
+          <div class="sp-stat-box">
+            <div class="sp-stat-num">4.9★</div>
+            <div class="sp-stat-label">Rating</div>
+          </div>
+          <div class="sp-stat-box">
+            <div class="sp-stat-num">148p</div>
+            <div class="sp-stat-label">Pages</div>
+          </div>
+        </div>
+
+        <div class="sp-features-mini">
+          <div class="sp-feature-mini-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            Instant download after payment
+          </div>
+          <div class="sp-feature-mini-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            Secure HMAC-signed download
+          </div>
+          <div class="sp-feature-mini-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            Free lifetime updates
+          </div>
+          <div class="sp-feature-mini-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            24/7 email support
+          </div>
+        </div>
+
+        <div class="sp-guarantee">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          <div class="sp-guarantee-text"><strong>30-Day Money-Back Guarantee.</strong> Not satisfied for any reason? Get a full refund, no questions asked.</div>
+        </div>
+
+        <!-- Payment methods -->
+        <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--sp-gray-100);">
+          <div style="font-size:11px;font-weight:700;color:var(--sp-gray-400);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px;">Pay with:</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <span style="font-size:11px;font-weight:600;background:var(--sp-gray-50);border:1px solid var(--sp-gray-200);padding:4px 10px;border-radius:var(--sp-radius-full);color:var(--sp-gray-700);">eDahab</span>
+            <span style="font-size:11px;font-weight:600;background:var(--sp-gray-50);border:1px solid var(--sp-gray-200);padding:4px 10px;border-radius:var(--sp-radius-full);color:var(--sp-gray-700);">Waafi</span>
+            <span style="font-size:11px;font-weight:600;background:var(--sp-gray-50);border:1px solid var(--sp-gray-200);padding:4px 10px;border-radius:var(--sp-radius-full);color:var(--sp-gray-700);">Sahal</span>
+            <span style="font-size:11px;font-weight:600;background:var(--sp-gray-50);border:1px solid var(--sp-gray-200);padding:4px 10px;border-radius:var(--sp-radius-full);color:var(--sp-gray-700);">Premier</span>
+            <span style="font-size:11px;font-weight:600;background:var(--sp-gray-50);border:1px solid var(--sp-gray-200);padding:4px 10px;border-radius:var(--sp-radius-full);color:var(--sp-gray-700);">Telesom</span>
+            <span style="font-size:11px;font-weight:600;background:var(--sp-gray-50);border:1px solid var(--sp-gray-200);padding:4px 10px;border-radius:var(--sp-radius-full);color:var(--sp-gray-700);">CBE</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- RELATED PRODUCTS -->
+<section style="background:var(--sp-surface);padding:60px 0;border-top:1px solid var(--sp-gray-100);">
+  <div class="container">
+    <h3 style="font-size:22px;font-weight:800;color:var(--sp-gray-900);margin-bottom:24px;">You might also like</h3>
+    <div class="sp-related-grid">
+      <div class="sp-related-card">
+        <div class="sp-related-thumb" style="background:linear-gradient(135deg,#10b981,#0d9488);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        </div>
+        <div class="sp-related-body">
+          <div class="sp-related-title">Professional CV Templates Pack</div>
+          <div class="sp-related-price">$19</div>
+        </div>
+      </div>
+      <div class="sp-related-card">
+        <div class="sp-related-thumb" style="background:linear-gradient(135deg,#f43f5e,#ec4899);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <div class="sp-related-body">
+          <div class="sp-related-title">Personal Finance Mastery Guide</div>
+          <div class="sp-related-price">$15</div>
+        </div>
+      </div>
+      <div class="sp-related-card">
+        <div class="sp-related-thumb" style="background:linear-gradient(135deg,#8b5cf6,#7c3aed);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 10l4.553-2.069A1 1 0 0121 8.854V18a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2h7.382a2 2 0 011.789 1.106L15 8v2z"/></svg>
+        </div>
+        <div class="sp-related-body">
+          <div class="sp-related-title">Digital Marketing Mastery 2024</div>
+          <div class="sp-related-price">$49</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="sp-footer">
+  <div class="sp-footer-bottom">
+    <span>© 2024 Sifalo Pay. All rights reserved.</span>
+    <span>
+      <a href="01-homepage.html">Home</a> ·
+      <a href="#">Privacy</a> ·
+      <a href="#">Terms</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

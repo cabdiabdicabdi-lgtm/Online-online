@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout — Sifalo Pay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sp-primary:#2563eb;--sp-primary-dark:#1d4ed8;--sp-primary-light:#60a5fa;--sp-primary-bg:#eff6ff;--sp-primary-border:#bfdbfe;
+  --sp-success:#16a34a;--sp-success-dark:#15803d;--sp-success-bg:#f0fdf4;--sp-success-border:#bbf7d0;--sp-success-text:#166534;
+  --sp-amber:#f59e0b;--sp-danger:#ef4444;--sp-danger-bg:#fee2e2;--sp-danger-border:#fecaca;
+  --sp-gray-50:#f8fafc;--sp-gray-100:#f1f5f9;--sp-gray-200:#e2e8f0;--sp-gray-300:#cbd5e1;--sp-gray-400:#94a3b8;
+  --sp-gray-500:#64748b;--sp-gray-600:#475569;--sp-gray-700:#374151;--sp-gray-800:#1e293b;--sp-gray-900:#0f172a;--sp-gray-950:#020617;
+  --sp-surface:#ffffff;--sp-bg:#f8fafc;
+  --sp-font:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  --sp-shadow-sm:0 2px 8px rgba(0,0,0,0.06);--sp-shadow-md:0 4px 16px rgba(37,99,235,0.08);
+  --sp-shadow-lg:0 8px 24px rgba(37,99,235,0.10);--sp-shadow-blue:0 6px 20px rgba(37,99,235,0.30);
+  --sp-shadow-green:0 8px 24px rgba(22,163,74,0.25);
+  --sp-radius-sm:8px;--sp-radius-md:10px;--sp-radius-lg:12px;--sp-radius-xl:14px;--sp-radius-2xl:16px;--sp-radius-full:9999px;
+  --sp-nav-height:64px;--sp-transition:all 0.2s ease;--sp-max-width:1100px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--sp-font);background:var(--sp-bg);color:var(--sp-gray-900);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;}
+a{color:inherit;text-decoration:none;}
+.container{max-width:var(--sp-max-width);margin:0 auto;padding:0 24px;}
+
+/* NAV */
+.sp-nav{height:var(--sp-nav-height);background:rgba(255,255,255,0.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--sp-gray-200);display:flex;align-items:center;}
+.sp-nav .container{display:flex;align-items:center;justify-content:space-between;width:100%;}
+.sp-logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--sp-gray-900);}
+.sp-logo-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--sp-primary),var(--sp-primary-dark));border-radius:var(--sp-radius-sm);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(37,99,235,0.30);}
+.sp-logo-icon svg{width:20px;height:20px;fill:white;}
+.sp-secure-badge{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--sp-success-text);background:var(--sp-success-bg);border:1px solid var(--sp-success-border);padding:6px 14px;border-radius:var(--sp-radius-full);}
+.sp-secure-badge svg{width:14px;height:14px;color:var(--sp-success);}
+
+/* PROGRESS */
+.sp-checkout-progress{background:var(--sp-surface);border-bottom:1px solid var(--sp-gray-100);padding:14px 0;}
+.sp-progress-steps{display:flex;align-items:center;justify-content:center;gap:0;}
+.sp-progress-step{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--sp-gray-400);padding:0 20px;}
+.sp-progress-step.active{color:var(--sp-primary);}
+.sp-progress-step.done{color:var(--sp-success);}
+.sp-step-num{width:28px;height:28px;border-radius:50%;background:var(--sp-gray-100);border:2px solid var(--sp-gray-200);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;}
+.sp-progress-step.active .sp-step-num{background:var(--sp-primary);border-color:var(--sp-primary);color:#fff;}
+.sp-progress-step.done .sp-step-num{background:var(--sp-success);border-color:var(--sp-success);color:#fff;}
+.sp-step-connector{width:40px;height:2px;background:var(--sp-gray-200);}
+.sp-step-connector.done{background:var(--sp-success);}
+
+/* LAYOUT */
+.sp-checkout-layout{display:grid;grid-template-columns:1fr 400px;gap:32px;padding:40px 0 80px;align-items:start;}
+
+/* FORM CARD */
+.sp-form-card{background:var(--sp-surface);border:1px solid var(--sp-gray-200);border-radius:var(--sp-radius-2xl);padding:32px;margin-bottom:24px;box-shadow:var(--sp-shadow-sm);}
+.sp-form-card-header{display:flex;align-items:center;gap:12px;margin-bottom:24px;}
+.sp-form-card-icon{width:40px;height:40px;background:var(--sp-primary-bg);border-radius:var(--sp-radius-md);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.sp-form-card-icon svg{width:20px;height:20px;color:var(--sp-primary);}
+.sp-form-card-title{font-size:17px;font-weight:700;color:var(--sp-gray-900);}
+.sp-form-card-subtitle{font-size:13px;color:var(--sp-gray-400);}
+
+/* FORM ELEMENTS */
+.sp-form-group{margin-bottom:18px;}
+.sp-form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+label{display:block;font-size:13px;font-weight:600;color:var(--sp-gray-700);margin-bottom:6px;}
+.sp-input{width:100%;border:1.5px solid var(--sp-gray-200);border-radius:var(--sp-radius-md);padding:11px 14px;font-size:15px;font-family:var(--sp-font);color:var(--sp-gray-900);background:var(--sp-surface);transition:var(--sp-transition);outline:none;}
+.sp-input:focus{border-color:var(--sp-primary);box-shadow:0 0 0 3px rgba(37,99,235,0.12);}
+.sp-input::placeholder{color:var(--sp-gray-300);}
+.sp-select{width:100%;border:1.5px solid var(--sp-gray-200);border-radius:var(--sp-radius-md);padding:11px 14px;font-size:15px;font-family:var(--sp-font);color:var(--sp-gray-900);background:var(--sp-surface);transition:var(--sp-transition);outline:none;cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%2394a3b8' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;}
+.sp-select:focus{border-color:var(--sp-primary);box-shadow:0 0 0 3px rgba(37,99,235,0.12);}
+.sp-input-hint{font-size:11px;color:var(--sp-gray-400);margin-top:4px;}
+
+/* GATEWAY SELECTOR */
+.sp-gateway-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:6px;}
+.sp-gateway-option{position:relative;}
+.sp-gateway-option input[type="radio"]{position:absolute;opacity:0;width:0;height:0;}
+.sp-gateway-label{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px 8px;border:2px solid var(--sp-gray-200);border-radius:var(--sp-radius-lg);cursor:pointer;transition:var(--sp-transition);background:var(--sp-surface);text-align:center;}
+.sp-gateway-label:hover{border-color:var(--sp-primary-border);background:var(--sp-primary-bg);}
+.sp-gateway-option input:checked + .sp-gateway-label{border-color:var(--sp-primary);background:var(--sp-primary-bg);box-shadow:0 0 0 3px rgba(37,99,235,0.10);}
+.sp-gateway-icon{width:32px;height:32px;border-radius:var(--sp-radius-sm);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;}
+.sp-gateway-name{font-size:12px;font-weight:700;color:var(--sp-gray-700);}
+.sp-gateway-option input:checked + .sp-gateway-label .sp-gateway-name{color:var(--sp-primary);}
+
+/* TRUST INDICATORS */
+.sp-trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px;}
+.sp-trust-mini{background:var(--sp-gray-50);border:1px solid var(--sp-gray-100);border-radius:var(--sp-radius-lg);padding:14px;text-align:center;}
+.sp-trust-mini svg{width:20px;height:20px;margin:0 auto 6px;display:block;}
+.sp-trust-mini-title{font-size:12px;font-weight:700;color:var(--sp-gray-700);}
+.sp-trust-mini-desc{font-size:11px;color:var(--sp-gray-400);margin-top:2px;}
+
+/* SUBMIT */
+.sp-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--sp-font);font-size:14px;font-weight:600;border:none;cursor:pointer;text-decoration:none;transition:var(--sp-transition);white-space:nowrap;border-radius:var(--sp-radius-sm);padding:10px 20px;line-height:1;}
+.sp-btn-success{background:var(--sp-success);color:#fff;font-weight:700;box-shadow:var(--sp-shadow-green);}
+.sp-btn-success:hover{background:var(--sp-success-dark);transform:translateY(-1px);color:#fff;}
+.sp-btn-outline{background:transparent;color:var(--sp-gray-700);border:1.5px solid var(--sp-gray-200);}
+.sp-btn-outline:hover{border-color:var(--sp-primary);color:var(--sp-primary);}
+.sp-btn-full{width:100%;}
+.sp-btn-xl{padding:18px 36px;font-size:17px;font-weight:700;border-radius:var(--sp-radius-lg);}
+
+/* ORDER SUMMARY SIDEBAR */
+.sp-order-card{background:var(--sp-surface);border:1px solid var(--sp-gray-200);border-radius:var(--sp-radius-2xl);padding:28px;box-shadow:var(--sp-shadow-lg);position:sticky;top:calc(var(--sp-nav-height) + 16px);}
+.sp-order-card-title{font-size:16px;font-weight:700;color:var(--sp-gray-900);margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--sp-gray-100);}
+.sp-order-product{display:flex;gap:14px;margin-bottom:20px;}
+.sp-order-thumb{width:64px;height:64px;background:linear-gradient(135deg,#3b82f6,#6366f1);border-radius:var(--sp-radius-md);flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+.sp-order-thumb svg{width:28px;height:28px;color:rgba(255,255,255,0.9);}
+.sp-order-product-name{font-size:14px;font-weight:700;color:var(--sp-gray-900);margin-bottom:4px;line-height:1.3;}
+.sp-order-product-type{font-size:12px;color:var(--sp-gray-400);}
+.sp-order-product-rating{font-size:12px;color:var(--sp-amber);margin-top:4px;}
+.sp-price-breakdown{margin-bottom:20px;}
+.sp-price-row{display:flex;justify-content:space-between;align-items:center;font-size:14px;margin-bottom:8px;}
+.sp-price-row .label{color:var(--sp-gray-500);}
+.sp-price-row .value{color:var(--sp-gray-900);font-weight:500;}
+.sp-price-row.discount .value{color:var(--sp-success);font-weight:700;}
+.sp-price-total{display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:2px solid var(--sp-gray-200);margin-top:4px;}
+.sp-price-total .label{font-size:16px;font-weight:700;color:var(--sp-gray-900);}
+.sp-price-total .value{font-size:24px;font-weight:800;color:var(--sp-gray-900);}
+.sp-order-features{margin-top:20px;padding-top:16px;border-top:1px solid var(--sp-gray-100);}
+.sp-order-feature{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--sp-gray-500);margin-bottom:8px;}
+.sp-order-feature svg{width:14px;height:14px;color:var(--sp-success);flex-shrink:0;}
+.sp-coupon-row{display:flex;gap:8px;margin-top:16px;}
+.sp-coupon-input{flex:1;border:1.5px solid var(--sp-gray-200);border-radius:var(--sp-radius-sm);padding:9px 12px;font-size:13px;font-family:var(--sp-font);outline:none;color:var(--sp-gray-900);}
+.sp-coupon-input:focus{border-color:var(--sp-primary);box-shadow:0 0 0 3px rgba(37,99,235,0.10);}
+.sp-coupon-btn{background:var(--sp-gray-100);border:1.5px solid var(--sp-gray-200);border-radius:var(--sp-radius-sm);padding:9px 14px;font-size:13px;font-weight:600;color:var(--sp-gray-700);cursor:pointer;transition:var(--sp-transition);font-family:var(--sp-font);}
+.sp-coupon-btn:hover{background:var(--sp-primary-bg);border-color:var(--sp-primary-border);color:var(--sp-primary);}
+
+/* PROCESSING OVERLAY */
+.sp-processing-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(255,255,255,0.96);z-index:9999;align-items:center;justify-content:center;flex-direction:column;gap:20px;}
+.sp-processing-overlay.show{display:flex;}
+.sp-spinner{width:48px;height:48px;border:3px solid var(--sp-gray-200);border-top-color:var(--sp-primary);border-radius:50%;animation:sp-spin 0.8s linear infinite;}
+@keyframes sp-spin{to{transform:rotate(360deg);}}
+.sp-processing-text{font-size:17px;font-weight:600;color:var(--sp-gray-700);}
+.sp-processing-sub{font-size:14px;color:var(--sp-gray-400);}
+
+/* RESPONSIVE */
+@media(max-width:1024px){.sp-checkout-layout{grid-template-columns:1fr;}}
+@media(max-width:600px){.sp-form-row{grid-template-columns:1fr;}.sp-gateway-grid{grid-template-columns:repeat(2,1fr);}.sp-trust-grid{grid-template-columns:1fr 1fr;}.sp-progress-step span{display:none;}.sp-order-card{position:static;}}
+</style>
+</head>
+<body>
+
+<!-- PROCESSING OVERLAY -->
+<div class="sp-processing-overlay" id="processingOverlay">
+  <div class="sp-spinner"></div>
+  <div class="sp-processing-text">Processing your payment…</div>
+  <div class="sp-processing-sub">Please wait, do not close this page</div>
+</div>
+
+<!-- NAV -->
+<nav class="sp-nav">
+  <div class="container">
+    <a href="01-homepage.html" class="sp-logo">
+      <div class="sp-logo-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+      Sifalo Pay
+    </a>
+    <div class="sp-secure-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+      SSL Secured Checkout
+    </div>
+  </div>
+</nav>
+
+<!-- PROGRESS BAR -->
+<div class="sp-checkout-progress">
+  <div class="sp-progress-steps">
+    <div class="sp-progress-step done">
+      <div class="sp-step-num"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
+      <span>Cart</span>
+    </div>
+    <div class="sp-step-connector done"></div>
+    <div class="sp-progress-step active">
+      <div class="sp-step-num">2</div>
+      <span>Checkout</span>
+    </div>
+    <div class="sp-step-connector"></div>
+    <div class="sp-progress-step">
+      <div class="sp-step-num">3</div>
+      <span>Confirmation</span>
+    </div>
+  </div>
+</div>
+
+<!-- CHECKOUT LAYOUT -->
+<div class="container">
+  <div class="sp-checkout-layout">
+
+    <!-- LEFT: FORMS -->
+    <div>
+      <!-- Contact Info -->
+      <div class="sp-form-card">
+        <div class="sp-form-card-header">
+          <div class="sp-form-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+          </div>
+          <div>
+            <div class="sp-form-card-title">Contact Information</div>
+            <div class="sp-form-card-subtitle">We'll send your receipt and download link here</div>
+          </div>
+        </div>
+
+        <div class="sp-form-row">
+          <div class="sp-form-group">
+            <label for="first-name">First Name</label>
+            <input class="sp-input" type="text" id="first-name" placeholder="Ahmed" required>
+          </div>
+          <div class="sp-form-group">
+            <label for="last-name">Last Name</label>
+            <input class="sp-input" type="text" id="last-name" placeholder="Hassan" required>
+          </div>
+        </div>
+
+        <div class="sp-form-group">
+          <label for="email">Email Address</label>
+          <input class="sp-input" type="email" id="email" placeholder="ahmed@example.com" required>
+          <div class="sp-input-hint">📧 Your download link will be sent to this email</div>
+        </div>
+
+        <div class="sp-form-group">
+          <label for="country">Country</label>
+          <select class="sp-select" id="country">
+            <option value="">Select your country</option>
+            <option value="so" selected>🇸🇴 Somalia</option>
+            <option value="dj">🇩🇯 Djibouti</option>
+            <option value="et">🇪🇹 Ethiopia</option>
+            <option value="ke">🇰🇪 Kenya</option>
+            <option value="ug">🇺🇬 Uganda</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Payment Method -->
+      <div class="sp-form-card">
+        <div class="sp-form-card-header">
+          <div class="sp-form-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+          </div>
+          <div>
+            <div class="sp-form-card-title">Payment Method</div>
+            <div class="sp-form-card-subtitle">Choose your preferred mobile money gateway</div>
+          </div>
+        </div>
+
+        <div class="sp-form-group">
+          <label>Select Gateway</label>
+          <div class="sp-gateway-grid">
+            <div class="sp-gateway-option">
+              <input type="radio" name="gateway" id="edahab" value="edahab" checked>
+              <label class="sp-gateway-label" for="edahab">
+                <div class="sp-gateway-icon" style="background:#dbeafe;color:#1d4ed8;font-size:10px;">eD</div>
+                <span class="sp-gateway-name">eDahab</span>
+              </label>
+            </div>
+            <div class="sp-gateway-option">
+              <input type="radio" name="gateway" id="waafi" value="waafi">
+              <label class="sp-gateway-label" for="waafi">
+                <div class="sp-gateway-icon" style="background:#d1fae5;color:#065f46;font-size:10px;">WA</div>
+                <span class="sp-gateway-name">Waafi</span>
+              </label>
+            </div>
+            <div class="sp-gateway-option">
+              <input type="radio" name="gateway" id="sahal" value="sahal">
+              <label class="sp-gateway-label" for="sahal">
+                <div class="sp-gateway-icon" style="background:#fef3c7;color:#92400e;font-size:10px;">SA</div>
+                <span class="sp-gateway-name">Sahal</span>
+              </label>
+            </div>
+            <div class="sp-gateway-option">
+              <input type="radio" name="gateway" id="premier" value="premier">
+              <label class="sp-gateway-label" for="premier">
+                <div class="sp-gateway-icon" style="background:#ede9fe;color:#5b21b6;font-size:10px;">PR</div>
+                <span class="sp-gateway-name">Premier</span>
+              </label>
+            </div>
+            <div class="sp-gateway-option">
+              <input type="radio" name="gateway" id="telesom" value="telesom">
+              <label class="sp-gateway-label" for="telesom">
+                <div class="sp-gateway-icon" style="background:#fee2e2;color:#991b1b;font-size:10px;">TE</div>
+                <span class="sp-gateway-name">Telesom</span>
+              </label>
+            </div>
+            <div class="sp-gateway-option">
+              <input type="radio" name="gateway" id="amtel" value="amtel">
+              <label class="sp-gateway-label" for="amtel">
+                <div class="sp-gateway-icon" style="background:#f0fdf4;color:#166534;font-size:10px;">AM</div>
+                <span class="sp-gateway-name">Amtel</span>
+              </label>
+            </div>
+            <div class="sp-gateway-option">
+              <input type="radio" name="gateway" id="cbe" value="cbe">
+              <label class="sp-gateway-label" for="cbe">
+                <div class="sp-gateway-icon" style="background:#fff7ed;color:#9a3412;font-size:10px;">CB</div>
+                <span class="sp-gateway-name">CBE</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="sp-form-group">
+          <label for="phone">Mobile Money Account Number</label>
+          <input class="sp-input" type="tel" id="phone" placeholder="e.g. 252612345678" required>
+          <div class="sp-input-hint">📱 Enter the phone number linked to your eDahab account</div>
+        </div>
+
+        <div class="sp-form-group">
+          <label for="amount">Amount</label>
+          <div style="position:relative;">
+            <span style="position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:15px;font-weight:700;color:var(--sp-gray-500);">$</span>
+            <input class="sp-input" type="number" id="amount" value="29" style="padding-left:28px;" required>
+          </div>
+        </div>
+
+        <div class="sp-form-group">
+          <label for="currency">Currency</label>
+          <select class="sp-select" id="currency">
+            <option value="USD" selected>USD — US Dollar</option>
+            <option value="SOS">SOS — Somali Shilling</option>
+            <option value="DJF">DJF — Djiboutian Franc</option>
+            <option value="ETB">ETB — Ethiopian Birr</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Trust Indicators -->
+      <div class="sp-trust-grid">
+        <div class="sp-trust-mini">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          <div class="sp-trust-mini-title">SSL Encrypted</div>
+          <div class="sp-trust-mini-desc">256-bit encryption</div>
+        </div>
+        <div class="sp-trust-mini">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          <div class="sp-trust-mini-title">Instant Delivery</div>
+          <div class="sp-trust-mini-desc">Download immediately</div>
+        </div>
+        <div class="sp-trust-mini">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          <div class="sp-trust-mini-title">30-Day Guarantee</div>
+          <div class="sp-trust-mini-desc">Full money back</div>
+        </div>
+      </div>
+
+      <!-- Submit -->
+      <div style="margin-top:28px;">
+        <button class="sp-btn sp-btn-success sp-btn-full sp-btn-xl" onclick="document.getElementById('processingOverlay').classList.add('show');setTimeout(()=>{window.location.href='04-thank-you-page.html'},2500);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          Complete Purchase — $29.00
+        </button>
+        <div style="text-align:center;margin-top:14px;font-size:12px;color:var(--sp-gray-400);">
+          🔒 Your payment is secured and encrypted. By completing this purchase you agree to our <a href="#" style="color:var(--sp-primary);">Terms of Service</a> and <a href="#" style="color:var(--sp-primary);">Privacy Policy</a>.
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: ORDER SUMMARY -->
+    <div class="sp-order-card">
+      <div class="sp-order-card-title">Order Summary</div>
+
+      <div class="sp-order-product">
+        <div class="sp-order-thumb">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        </div>
+        <div>
+          <div class="sp-order-product-name">Ultimate Business Plan Guide 2024</div>
+          <div class="sp-order-product-type">📄 PDF eBook · 148 pages</div>
+          <div class="sp-order-product-rating">★★★★★ 4.9 (312 reviews)</div>
+        </div>
+      </div>
+
+      <!-- Coupon -->
+      <div class="sp-coupon-row">
+        <input class="sp-coupon-input" type="text" placeholder="Coupon code…">
+        <button class="sp-coupon-btn">Apply</button>
+      </div>
+
+      <hr style="border:none;border-top:1px solid var(--sp-gray-100);margin:20px 0;">
+
+      <div class="sp-price-breakdown">
+        <div class="sp-price-row">
+          <span class="label">Original price</span>
+          <span class="value" style="text-decoration:line-through;color:var(--sp-gray-400);">$49.00</span>
+        </div>
+        <div class="sp-price-row discount">
+          <span class="label">Discount (41% off)</span>
+          <span class="value">−$20.00</span>
+        </div>
+        <div class="sp-price-row">
+          <span class="label">Tax</span>
+          <span class="value">$0.00</span>
+        </div>
+      </div>
+
+      <div class="sp-price-total">
+        <span class="label">Total</span>
+        <span class="value">$29.00</span>
+      </div>
+
+      <div class="sp-order-features">
+        <div class="sp-order-feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          Instant download after payment
+        </div>
+        <div class="sp-order-feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          Free lifetime updates included
+        </div>
+        <div class="sp-order-feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          30-day money-back guarantee
+        </div>
+        <div class="sp-order-feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          Receipt sent to your email
+        </div>
+      </div>
+
+      <!-- Accepted gateways -->
+      <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--sp-gray-100);">
+        <div style="font-size:11px;font-weight:700;color:var(--sp-gray-400);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;">Accepted:</div>
+        <div style="display:flex;flex-wrap:wrap;gap:5px;">
+          <span style="font-size:10px;font-weight:700;background:var(--sp-gray-50);border:1px solid var(--sp-gray-200);padding:3px 8px;border-radius:var(--sp-radius-full);color:var(--sp-gray-600);">eDahab</span>
+          <span style="font-size:10px;font-weight:700;background:var(--sp-gray-50);border:1px solid var(--sp-gray-200);padding:3px 8px;border-radius:var(--sp-radius-full);color:var(--sp-gray-600);">Waafi</span>
+          <span style="font-size:10px;font-weight:700;background:var(--sp-gray-50);border:1px solid var(--sp-gray-200);padding:3px 8px;border-radius:var(--sp-radius-full);color:var(--sp-gray-600);">Sahal</span>
+          <span style="font-size:10px;font-weight:700;background:var(--sp-gray-50);border:1px solid var(--sp-gray-200);padding:3px 8px;border-radius:var(--sp-radius-full);color:var(--sp-gray-600);">Premier</span>
+          <span style="font-size:10px;font-weight:700;background:var(--sp-gray-50);border:1px solid var(--sp-gray-200);padding:3px 8px;border-radius:var(--sp-radius-full);color:var(--sp-gray-600);">Telesom</span>
+          <span style="font-size:10px;font-weight:700;background:var(--sp-gray-50);border:1px solid var(--sp-gray-200);padding:3px 8px;border-radius:var(--sp-radius-full);color:var(--sp-gray-600);">CBE</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
