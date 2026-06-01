@@ -66,7 +66,7 @@ export default function SuccessPage() {
               <Alert variant="destructive" className="w-full text-left" data-testid="alert-download-error">
                 <AlertTitle>Couldn't load download link</AlertTitle>
                 <AlertDescription className="space-y-3">
-                  <p>{error?.error || "We couldn't generate your download link. Please try again."}</p>
+                  <p>{error?.data?.error || "We couldn't generate your download link. Please try again."}</p>
                   <Button variant="outline" size="sm" onClick={() => refetch()} className="w-full mt-2" data-testid="button-retry-download">
                     <RefreshCcw className="w-4 h-4 mr-2" />
                     Retry
