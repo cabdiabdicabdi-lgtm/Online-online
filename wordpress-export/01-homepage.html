@@ -1,0 +1,314 @@
+<!-- ============================================================
+     SIFALOPAY - HOMEPAGE
+     Paste this into Elementor > Add Widget > HTML
+     Or use as a full-width Elementor section with custom HTML
+     ============================================================ -->
+
+<style>
+/* ── Reset & base ── */
+.sp-wrap * { box-sizing: border-box; margin: 0; padding: 0; }
+.sp-wrap { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #0f172a; line-height: 1.6; }
+.sp-wrap a { text-decoration: none; color: inherit; }
+.sp-wrap img { max-width: 100%; }
+
+/* ── Nav ── */
+.sp-nav { background: rgba(255,255,255,0.9); backdrop-filter: blur(12px); border-bottom: 1px solid #e2e8f0; padding: 0 24px; height: 64px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 999; }
+.sp-nav-logo { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 18px; }
+.sp-nav-logo-icon { width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg, #2563eb, #1d4ed8); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 14px; box-shadow: 0 4px 12px rgba(37,99,235,0.3); }
+.sp-nav-logo span.accent { color: #2563eb; }
+.sp-nav-links { display: flex; gap: 4px; }
+.sp-nav-links a { padding: 8px 16px; border-radius: 8px; font-size: 14px; font-weight: 500; color: #64748b; transition: all 0.2s; }
+.sp-nav-links a:hover, .sp-nav-links a.active { background: #eff6ff; color: #2563eb; }
+.sp-nav-right { display: flex; align-items: center; gap: 12px; }
+.sp-badge-secure { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: #15803d; background: #f0fdf4; padding: 6px 12px; border-radius: 999px; border: 1px solid #bbf7d0; }
+.sp-btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s; border: none; text-decoration: none; }
+.sp-btn-primary { background: #2563eb; color: #fff; box-shadow: 0 2px 8px rgba(37,99,235,0.25); }
+.sp-btn-primary:hover { background: #1d4ed8; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(37,99,235,0.35); color: #fff; }
+.sp-btn-outline { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.35); }
+.sp-btn-outline:hover { background: rgba(255,255,255,0.1); color: #fff; }
+.sp-btn-white { background: #fff; color: #1e3a8a; font-weight: 700; box-shadow: 0 4px 20px rgba(0,0,0,0.2); }
+.sp-btn-white:hover { background: #f0f9ff; color: #1e3a8a; }
+
+/* ── Hero ── */
+.sp-hero { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #1e1b4b 100%); color: #fff; padding: 80px 24px 100px; text-align: center; position: relative; overflow: hidden; }
+.sp-hero::before { content: ''; position: absolute; top: -50%; left: 50%; transform: translateX(-50%); width: 800px; height: 800px; background: radial-gradient(circle, rgba(59,130,246,0.25) 0%, transparent 70%); pointer-events: none; }
+.sp-hero-inner { position: relative; max-width: 760px; margin: 0 auto; }
+.sp-hero-pill { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); font-size: 13px; font-weight: 500; padding: 8px 18px; border-radius: 999px; margin-bottom: 28px; color: #e2e8f0; }
+.sp-hero h1 { font-size: clamp(36px, 6vw, 60px); font-weight: 800; line-height: 1.1; letter-spacing: -1.5px; margin-bottom: 20px; }
+.sp-hero h1 span { background: linear-gradient(90deg, #60a5fa, #38bdf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.sp-hero p { font-size: 18px; color: #94a3b8; max-width: 560px; margin: 0 auto 36px; }
+.sp-hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 40px; }
+.sp-hero-checks { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; font-size: 13px; color: #94a3b8; }
+.sp-hero-checks span { display: flex; align-items: center; gap: 6px; }
+.sp-hero-checks span::before { content: '✓'; color: #34d399; font-weight: 700; }
+
+/* ── Container ── */
+.sp-container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+/* ── Stats ── */
+.sp-stats { background: #fff; border-bottom: 1px solid #e2e8f0; padding: 48px 24px; }
+.sp-stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; max-width: 1200px; margin: 0 auto; }
+.sp-stat { text-align: center; }
+.sp-stat-icon { width: 40px; height: 40px; background: #eff6ff; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; font-size: 18px; }
+.sp-stat-val { font-size: 30px; font-weight: 800; color: #0f172a; line-height: 1; margin-bottom: 4px; }
+.sp-stat-label { font-size: 13px; color: #64748b; }
+
+/* ── Section headers ── */
+.sp-section-header { text-align: center; margin-bottom: 48px; }
+.sp-section-tag { display: inline-flex; align-items: center; gap: 6px; background: #eff6ff; color: #2563eb; font-size: 12px; font-weight: 700; padding: 6px 14px; border-radius: 999px; margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.5px; }
+.sp-section-header h2 { font-size: clamp(26px, 4vw, 40px); font-weight: 800; letter-spacing: -0.5px; margin-bottom: 14px; }
+.sp-section-header p { font-size: 16px; color: #64748b; max-width: 520px; margin: 0 auto; }
+
+/* ── Products section ── */
+.sp-products-section { background: #f8fafc; padding: 80px 24px; }
+.sp-products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1200px; margin: 0 auto 40px; }
+.sp-card { background: #fff; border-radius: 16px; border: 1px solid #e2e8f0; overflow: hidden; transition: all 0.3s; cursor: pointer; }
+.sp-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(37,99,235,0.1); }
+.sp-card-thumb { height: 160px; display: flex; align-items: center; justify-content: center; font-size: 64px; }
+.sp-card-thumb-1 { background: linear-gradient(135deg, #3b82f6, #6366f1); }
+.sp-card-thumb-2 { background: linear-gradient(135deg, #10b981, #0d9488); }
+.sp-card-thumb-3 { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }
+.sp-card-body { padding: 20px; }
+.sp-card-meta { font-size: 11px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+.sp-card-title { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+.sp-card:hover .sp-card-title { color: #2563eb; }
+.sp-card-desc { font-size: 14px; color: #64748b; margin-bottom: 16px; line-height: 1.5; }
+.sp-card-footer { display: flex; align-items: center; justify-content: space-between; }
+.sp-card-rating { display: flex; align-items: center; gap: 4px; font-size: 13px; color: #64748b; }
+.sp-card-stars { color: #f59e0b; letter-spacing: -2px; }
+.sp-card-price { font-size: 22px; font-weight: 800; }
+.sp-card-price span { font-size: 13px; font-weight: 400; color: #94a3b8; }
+.sp-card-btn { display: block; margin-top: 14px; text-align: center; background: #2563eb; color: #fff; padding: 10px; border-radius: 8px; font-size: 14px; font-weight: 600; transition: background 0.2s; }
+.sp-card-btn:hover { background: #1d4ed8; color: #fff; }
+.sp-badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; border: 1px solid; float: right; }
+.sp-badge-amber { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+.sp-badge-green { background: #d1fae5; color: #065f46; border-color: #a7f3d0; }
+.sp-badge-purple { background: #ede9fe; color: #5b21b6; border-color: #ddd6fe; }
+.sp-section-cta { text-align: center; }
+
+/* ── Features ── */
+.sp-features { background: #fff; padding: 80px 24px; }
+.sp-features-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; max-width: 1200px; margin: 0 auto; }
+.sp-feature { padding: 24px; border-radius: 16px; border: 1px solid; }
+.sp-feature-yellow { background: #fefce8; border-color: #fef08a; }
+.sp-feature-green { background: #f0fdf4; border-color: #bbf7d0; }
+.sp-feature-blue { background: #eff6ff; border-color: #bfdbfe; }
+.sp-feature-slate { background: #f8fafc; border-color: #e2e8f0; }
+.sp-feature-icon { width: 40px; height: 40px; background: #fff; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); font-size: 18px; }
+.sp-feature h3 { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+.sp-feature p { font-size: 13px; color: #64748b; line-height: 1.6; }
+
+/* ── Testimonials ── */
+.sp-testimonials { background: #f8fafc; padding: 80px 24px; border-top: 1px solid #e2e8f0; }
+.sp-testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 1200px; margin: 0 auto; }
+.sp-testimonial { background: #fff; border-radius: 16px; border: 1px solid #e2e8f0; padding: 24px; }
+.sp-testimonial-stars { color: #f59e0b; margin-bottom: 14px; font-size: 16px; letter-spacing: 2px; }
+.sp-testimonial-text { font-size: 14px; color: #374151; line-height: 1.6; margin-bottom: 20px; font-style: italic; }
+.sp-testimonial-author { display: flex; align-items: center; gap: 12px; }
+.sp-testimonial-avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.sp-testimonial-name { font-weight: 700; font-size: 13px; }
+.sp-testimonial-role { font-size: 12px; color: #94a3b8; }
+
+/* ── CTA banner ── */
+.sp-cta { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; padding: 80px 24px; text-align: center; }
+.sp-cta-icon { font-size: 48px; margin-bottom: 20px; opacity: 0.8; }
+.sp-cta h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 800; margin-bottom: 14px; }
+.sp-cta p { font-size: 18px; color: rgba(255,255,255,0.8); max-width: 500px; margin: 0 auto 32px; }
+
+/* ── Footer ── */
+.sp-footer { background: #020617; color: #94a3b8; padding: 60px 24px 24px; }
+.sp-footer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; max-width: 1200px; margin: 0 auto 40px; }
+.sp-footer-brand p { font-size: 13px; line-height: 1.7; margin-top: 12px; }
+.sp-footer-logo { display: flex; align-items: center; gap: 8px; font-weight: 700; color: #fff; font-size: 16px; }
+.sp-footer-logo-icon { width: 28px; height: 28px; border-radius: 6px; background: linear-gradient(135deg, #2563eb, #1d4ed8); display: flex; align-items: center; justify-content: center; font-size: 13px; }
+.sp-footer-col h4 { color: #fff; font-size: 13px; font-weight: 700; margin-bottom: 16px; }
+.sp-footer-col ul { list-style: none; }
+.sp-footer-col ul li { margin-bottom: 8px; }
+.sp-footer-col ul li a { font-size: 13px; color: #94a3b8; transition: color 0.2s; }
+.sp-footer-col ul li a:hover { color: #fff; }
+.sp-footer-security li { display: flex; align-items: center; gap: 8px; font-size: 13px; margin-bottom: 10px; }
+.sp-footer-security li::before { content: '✓'; color: #34d399; font-weight: 700; }
+.sp-footer-bottom { max-width: 1200px; margin: 0 auto; padding-top: 24px; border-top: 1px solid #1e293b; display: flex; justify-content: space-between; font-size: 12px; }
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .sp-products-grid { grid-template-columns: 1fr 1fr; }
+  .sp-features-grid { grid-template-columns: 1fr 1fr; }
+  .sp-stats-grid { grid-template-columns: 1fr 1fr; }
+  .sp-footer-grid { grid-template-columns: 1fr; }
+  .sp-testimonials-grid { grid-template-columns: 1fr; }
+  .sp-nav-links { display: none; }
+}
+@media (max-width: 600px) {
+  .sp-products-grid { grid-template-columns: 1fr; }
+  .sp-features-grid { grid-template-columns: 1fr; }
+  .sp-stats-grid { grid-template-columns: 1fr 1fr; }
+  .sp-hero-btns { flex-direction: column; align-items: center; }
+}
+</style>
+
+<div class="sp-wrap">
+
+  <!-- NAV -->
+  <nav class="sp-nav">
+    <div class="sp-nav-logo">
+      <div class="sp-nav-logo-icon">⚡</div>
+      Sifalo<span class="accent">Pay</span>
+    </div>
+    <div class="sp-nav-links">
+      <a href="#" class="active">Home</a>
+      <a href="YOUR-PRODUCTS-PAGE-URL">Products</a>
+      <a href="YOUR-DASHBOARD-PAGE-URL">Dashboard</a>
+    </div>
+    <div class="sp-nav-right">
+      <div class="sp-badge-secure">✓ Secure Payments</div>
+      <a href="YOUR-PRODUCTS-PAGE-URL" class="sp-btn sp-btn-primary">Browse Products</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="sp-hero">
+    <div class="sp-hero-inner">
+      <div class="sp-hero-pill">⚡ Premium Digital Products for East Africa</div>
+      <h1>Premium Digital Products,<br><span>Delivered Instantly</span></h1>
+      <p>Pay with mobile money and get instant access to premium UI kits, templates, icon packs, and more — tailored for Somalia, Djibouti, and Ethiopia.</p>
+      <div class="sp-hero-btns">
+        <a href="YOUR-PRODUCTS-PAGE-URL" class="sp-btn sp-btn-white">Browse Products →</a>
+        <a href="YOUR-DASHBOARD-PAGE-URL" class="sp-btn sp-btn-outline">My Dashboard</a>
+      </div>
+      <div class="sp-hero-checks">
+        <span>Edahab &amp; Waafi</span>
+        <span>Sahal &amp; Telesom</span>
+        <span>Instant delivery</span>
+        <span>30-day guarantee</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="sp-stats">
+    <div class="sp-stats-grid">
+      <div class="sp-stat"><div class="sp-stat-icon">📦</div><div class="sp-stat-val">10,000+</div><div class="sp-stat-label">Products Sold</div></div>
+      <div class="sp-stat"><div class="sp-stat-icon">👥</div><div class="sp-stat-val">2,800+</div><div class="sp-stat-label">Happy Customers</div></div>
+      <div class="sp-stat"><div class="sp-stat-icon">⭐</div><div class="sp-stat-val">4.9/5</div><div class="sp-stat-label">Average Rating</div></div>
+      <div class="sp-stat"><div class="sp-stat-icon">📈</div><div class="sp-stat-val">99.9%</div><div class="sp-stat-label">Delivery Success</div></div>
+    </div>
+  </section>
+
+  <!-- FEATURED PRODUCTS -->
+  <section class="sp-products-section">
+    <div class="sp-container">
+      <div class="sp-section-header">
+        <div class="sp-section-tag">⭐ Featured Products</div>
+        <h2>Hand-Picked for Creatives &amp; Builders</h2>
+        <p>Every product is carefully crafted, thoroughly tested, and ready to use in your next project.</p>
+      </div>
+      <div class="sp-products-grid">
+        <div class="sp-card">
+          <div class="sp-card-thumb sp-card-thumb-1">🎨</div>
+          <div class="sp-card-body">
+            <div class="sp-card-meta">UI Components <span class="sp-badge sp-badge-amber">Bestseller</span></div>
+            <div class="sp-card-title">Premium UI Kit</div>
+            <div class="sp-card-desc">50+ beautifully crafted React components for your next SaaS product.</div>
+            <div class="sp-card-footer">
+              <div class="sp-card-rating"><span class="sp-card-stars">★★★★★</span> 4.9 (128)</div>
+              <div class="sp-card-price">$29 <span>USD</span></div>
+            </div>
+            <a href="YOUR-CHECKOUT-PAGE-URL?product=Premium+UI+Kit&amount=29&currency=USD" class="sp-card-btn">View Product →</a>
+          </div>
+        </div>
+        <div class="sp-card">
+          <div class="sp-card-thumb sp-card-thumb-2">🚀</div>
+          <div class="sp-card-body">
+            <div class="sp-card-meta">Templates <span class="sp-badge sp-badge-green">Popular</span></div>
+            <div class="sp-card-title">Startup Template Pack</div>
+            <div class="sp-card-desc">Complete landing page and dashboard templates ready for production.</div>
+            <div class="sp-card-footer">
+              <div class="sp-card-rating"><span class="sp-card-stars">★★★★★</span> 4.8 (94)</div>
+              <div class="sp-card-price">$49 <span>USD</span></div>
+            </div>
+            <a href="YOUR-CHECKOUT-PAGE-URL?product=Startup+Template+Pack&amount=49&currency=USD" class="sp-card-btn">View Product →</a>
+          </div>
+        </div>
+        <div class="sp-card">
+          <div class="sp-card-thumb sp-card-thumb-3">✦</div>
+          <div class="sp-card-body">
+            <div class="sp-card-meta">Icons <span class="sp-badge sp-badge-purple">New</span></div>
+            <div class="sp-card-title">Icon Library Pro</div>
+            <div class="sp-card-desc">3,000+ hand-crafted icons in SVG, PNG, and Figma formats.</div>
+            <div class="sp-card-footer">
+              <div class="sp-card-rating"><span class="sp-card-stars">★★★★★</span> 5.0 (47)</div>
+              <div class="sp-card-price">$19 <span>USD</span></div>
+            </div>
+            <a href="YOUR-CHECKOUT-PAGE-URL?product=Icon+Library+Pro&amount=19&currency=USD" class="sp-card-btn">View Product →</a>
+          </div>
+        </div>
+      </div>
+      <div class="sp-section-cta">
+        <a href="YOUR-PRODUCTS-PAGE-URL" class="sp-btn sp-btn-primary">View All Products →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="sp-features">
+    <div class="sp-container">
+      <div class="sp-section-header">
+        <h2>Built for East Africa</h2>
+        <p>We've built every detail with East African customers in mind — from payment to delivery.</p>
+      </div>
+      <div class="sp-features-grid">
+        <div class="sp-feature sp-feature-yellow"><div class="sp-feature-icon">⚡</div><h3>Instant Delivery</h3><p>Products are delivered immediately after your mobile money payment is confirmed.</p></div>
+        <div class="sp-feature sp-feature-green"><div class="sp-feature-icon">🔒</div><h3>Secure Downloads</h3><p>Every download link is HMAC-signed and expires after 30 minutes for your security.</p></div>
+        <div class="sp-feature sp-feature-blue"><div class="sp-feature-icon">🌍</div><h3>East Africa Payments</h3><p>Pay via Edahab, Waafi, Sahal, Telesom and more — all in local currencies.</p></div>
+        <div class="sp-feature sp-feature-slate"><div class="sp-feature-icon">🛡️</div><h3>Privacy First</h3><p>We never store full account details. Your payment info stays private.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="sp-testimonials">
+    <div class="sp-container">
+      <div class="sp-section-header">
+        <h2>Loved by Customers</h2>
+        <p>What our customers are saying about SifaloPay.</p>
+      </div>
+      <div class="sp-testimonials-grid">
+        <div class="sp-testimonial"><div class="sp-testimonial-stars">★★★★★</div><div class="sp-testimonial-text">"The UI Kit saved me weeks of work. Instant delivery via Waafi was seamless!"</div><div class="sp-testimonial-author"><div class="sp-testimonial-avatar">AH</div><div><div class="sp-testimonial-name">Amina Hassan</div><div class="sp-testimonial-role">UI Designer, Mogadishu</div></div></div></div>
+        <div class="sp-testimonial"><div class="sp-testimonial-stars">★★★★★</div><div class="sp-testimonial-text">"Best digital marketplace for East Africa. Edahab payment worked perfectly first try."</div><div class="sp-testimonial-author"><div class="sp-testimonial-avatar">KO</div><div><div class="sp-testimonial-name">Khalid Omar</div><div class="sp-testimonial-role">Developer, Djibouti</div></div></div></div>
+        <div class="sp-testimonial"><div class="sp-testimonial-stars">★★★★★</div><div class="sp-testimonial-text">"The startup templates are production-ready. Downloaded within seconds of paying."</div><div class="sp-testimonial-author"><div class="sp-testimonial-avatar">FA</div><div><div class="sp-testimonial-name">Fartun Abdi</div><div class="sp-testimonial-role">Startup Founder, Addis Ababa</div></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="sp-cta">
+    <div class="sp-cta-icon">⬇️</div>
+    <h2>Ready to get started?</h2>
+    <p>Browse our premium collection and pay securely with your mobile money account.</p>
+    <a href="YOUR-PRODUCTS-PAGE-URL" class="sp-btn sp-btn-white">Shop Now →</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="sp-footer">
+    <div class="sp-footer-grid">
+      <div class="sp-footer-brand">
+        <div class="sp-footer-logo"><div class="sp-footer-logo-icon">⚡</div> SifaloPay</div>
+        <p>Premium digital products delivered securely via mobile money in Somalia, Djibouti, and Ethiopia.</p>
+      </div>
+      <div class="sp-footer-col">
+        <h4>Navigation</h4>
+        <ul><li><a href="#">Home</a></li><li><a href="YOUR-PRODUCTS-PAGE-URL">Products</a></li><li><a href="YOUR-DASHBOARD-PAGE-URL">Dashboard</a></li></ul>
+      </div>
+      <div class="sp-footer-col">
+        <h4>Security</h4>
+        <ul class="sp-footer-security"><li>256-bit SSL encryption</li><li>HMAC-signed download tokens</li><li>Secure mobile money payments</li></ul>
+      </div>
+    </div>
+    <div class="sp-footer-bottom">
+      <span>© 2026 SifaloPay. All rights reserved.</span>
+      <span>Secure digital product delivery for East Africa.</span>
+    </div>
+  </footer>
+
+</div>

@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "6izcaQp1_CnflLcP-gZoe"
+uri = "file://wordpress-export/sifalopay-wordpress-templates.zip"
+type = "unspecified"
+title = "SifaloPay WordPress Templates (5 pages + guide)"

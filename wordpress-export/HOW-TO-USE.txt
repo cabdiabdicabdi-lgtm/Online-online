@@ -1,0 +1,95 @@
+====================================================
+  SIFALOPAY — WORDPRESS / ELEMENTOR SETUP GUIDE
+====================================================
+
+FILES IN THIS FOLDER:
+  01-homepage.html        → Your main homepage design
+  02-products-page.html   → Products listing with live search/filter
+  03-checkout-page.html   → Two-column checkout form
+  04-thank-you-page.html  → Success page with download access
+  05-dashboard-page.html  → Customer dashboard with orders & stats
+
+====================================================
+  HOW TO ADD EACH PAGE IN ELEMENTOR
+====================================================
+
+STEP 1: In WordPress, go to Pages > Add New
+STEP 2: Give it a title (Home, Products, Checkout, etc.)
+STEP 3: Click "Edit with Elementor"
+STEP 4: In Elementor, set the page layout to "Elementor Full Width"
+        (Page Settings > Page Layout > Elementor Full Width)
+STEP 5: Drag in an "HTML" widget from the Elementor panel
+STEP 6: Open the corresponding .html file from this folder
+        and copy ALL the content (Ctrl+A, Ctrl+C)
+STEP 7: Paste it into the HTML widget's code box
+STEP 8: Click Update/Publish
+
+REPEAT for each page.
+
+====================================================
+  WHAT TO REPLACE (search for YOUR-... in each file)
+====================================================
+
+YOUR-HOME-URL            → Your homepage URL
+YOUR-PRODUCTS-PAGE-URL   → Your /products page URL
+YOUR-PRODUCT-DETAIL-URL  → Your product detail page base URL
+YOUR-DASHBOARD-PAGE-URL  → Your dashboard/account page URL
+YOUR-CHECKOUT-PAGE-URL   → Your checkout page URL
+YOUR-WORDPRESS-PAYMENT-HANDLER-URL → Your payment form action URL
+YOUR-SECURE-DOWNLOAD-URL → The URL that serves the download
+YOUR-DOWNLOAD-URL-1/2/3  → WooCommerce or custom download URLs
+YOUR-PROFILE-EDIT-URL    → WordPress profile edit URL
+
+====================================================
+  CONNECTING TO YOUR WORDPRESS FUNCTIONS
+====================================================
+
+CHECKOUT FORM (03-checkout-page.html):
+- Change the <form action="..."> to your WooCommerce/custom
+  payment endpoint. If you're using a payment plugin, set
+  action to that plugin's handler URL.
+- Add <?php wp_nonce_field('checkout_action'); ?> inside
+  the form for security.
+
+THANK YOU PAGE (04-thank-you-page.html):
+- Replace the token display and download URL with PHP output:
+    <?php echo esc_html($download_token); ?>
+    <?php echo esc_url($download_url); ?>
+- These values come from whatever plugin/code handles
+  your payment success webhook.
+
+DASHBOARD (05-dashboard-page.html):
+- Replace mock user data with WordPress user data:
+    <?php $user = wp_get_current_user(); ?>
+    <?php echo esc_html($user->display_name); ?>
+- Replace order rows with WooCommerce order loop:
+    <?php $orders = wc_get_orders(['customer' => get_current_user_id()]); ?>
+    <?php foreach($orders as $order): ?>
+      ... use $order->get_id(), $order->get_total(), etc.
+    <?php endforeach; ?>
+
+====================================================
+  FONTS (optional but recommended)
+====================================================
+
+Add this to your WordPress theme's <head> for the
+exact same Inter font used in the design:
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+You can add this in: Appearance > Theme Editor > header.php
+Or in Elementor: Site Settings > Custom Code > Head
+
+====================================================
+  TIPS
+====================================================
+
+- Each file uses its own CSS namespace (sp-wrap, sp2-wrap,
+  etc.) so pages don't interfere with each other.
+- The search/filter on the Products page works with
+  plain JavaScript — no plugins needed.
+- Mobile responsive breakpoints are already included.
+- All styles are self-contained — no external CSS needed.
+
+====================================================

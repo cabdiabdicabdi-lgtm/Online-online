@@ -1,0 +1,329 @@
+<!-- ============================================================
+     SIFALOPAY - CUSTOMER DASHBOARD
+     Paste into Elementor HTML widget on your Dashboard/Account page.
+     Replace mock data with WordPress user/WooCommerce order data via PHP.
+     ============================================================ -->
+
+<style>
+.sp5-wrap * { box-sizing: border-box; margin: 0; padding: 0; }
+.sp5-wrap { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; color: #0f172a; }
+.sp5-wrap a { text-decoration: none; color: inherit; }
+
+/* Page header */
+.sp5-header { background: linear-gradient(to bottom, #f8fafc, #fff); border-bottom: 1px solid #e2e8f0; padding: 40px 24px 32px; }
+.sp5-header-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+.sp5-user-row { display: flex; align-items: center; gap: 16px; }
+.sp5-avatar { width: 64px; height: 64px; border-radius: 16px; background: linear-gradient(135deg, #2563eb, #1d4ed8); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 22px; font-weight: 800; box-shadow: 0 8px 24px rgba(37,99,235,0.3); flex-shrink: 0; }
+.sp5-user-name { font-size: clamp(20px, 3vw, 26px); font-weight: 800; letter-spacing: -0.3px; }
+.sp5-user-meta { font-size: 13px; color: #64748b; margin-top: 3px; }
+.sp5-btn-outline { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border: 1.5px solid #e2e8f0; border-radius: 10px; font-size: 14px; font-weight: 600; color: #374151; background: #fff; cursor: pointer; transition: all 0.2s; text-decoration: none; }
+.sp5-btn-outline:hover { border-color: #2563eb; color: #2563eb; }
+
+/* Main */
+.sp5-main { max-width: 1200px; margin: 0 auto; padding: 36px 24px 64px; }
+
+/* Stats */
+.sp5-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 36px; }
+.sp5-stat-card { border-radius: 14px; border: 1px solid; padding: 20px; }
+.sp5-sc-blue { background: #eff6ff; border-color: #bfdbfe; }
+.sp5-sc-green { background: #f0fdf4; border-color: #bbf7d0; }
+.sp5-sc-violet { background: #f5f3ff; border-color: #ddd6fe; }
+.sp5-sc-amber { background: #fffbeb; border-color: #fde68a; }
+.sp5-stat-icon { width: 36px; height: 36px; background: #fff; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); font-size: 16px; }
+.sp5-stat-val { font-size: 26px; font-weight: 800; margin-bottom: 3px; line-height: 1; }
+.sp5-stat-label { font-size: 12px; font-weight: 700; color: #374151; }
+.sp5-stat-sub { font-size: 11px; color: #94a3b8; margin-top: 2px; }
+
+/* Content grid */
+.sp5-content-grid { display: grid; grid-template-columns: 1fr 340px; gap: 28px; margin-bottom: 36px; }
+
+/* Products section */
+.sp5-section-title { font-size: 17px; font-weight: 700; display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+.sp5-section-count { font-size: 13px; color: #94a3b8; font-weight: 400; margin-left: auto; }
+.sp5-products-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.sp5-prod-card { background: #fff; border-radius: 14px; border: 1px solid #e2e8f0; overflow: hidden; transition: all 0.2s; }
+.sp5-prod-card:hover { box-shadow: 0 8px 24px rgba(37,99,235,0.08); border-color: #bfdbfe; }
+.sp5-prod-thumb { height: 96px; display: flex; align-items: center; justify-content: center; font-size: 40px; }
+.sp5-thumb-blue { background: linear-gradient(135deg, #3b82f6, #6366f1); }
+.sp5-thumb-green { background: linear-gradient(135deg, #10b981, #0d9488); }
+.sp5-thumb-purple { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }
+.sp5-prod-body { padding: 14px; }
+.sp5-prod-name { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+.sp5-prod-date { font-size: 11px; color: #94a3b8; margin-bottom: 10px; }
+.sp5-prod-footer { display: flex; align-items: center; justify-content: space-between; }
+.sp5-prod-price { font-size: 15px; font-weight: 700; }
+.sp5-prod-dl-btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border: 1.5px solid #e2e8f0; border-radius: 8px; font-size: 12px; font-weight: 600; color: #374151; transition: all 0.2s; background: #fff; }
+.sp5-prod-dl-btn:hover { border-color: #2563eb; color: #2563eb; background: #eff6ff; }
+.sp5-paid-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; color: #166534; background: #f0fdf4; padding: 4px 10px; border-radius: 999px; border: 1px solid #bbf7d0; }
+.sp5-discover-card { background: linear-gradient(to br, #f8fafc, #f1f5f9); border-radius: 14px; border: 2px dashed #e2e8f0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-height: 180px; padding: 20px; cursor: pointer; transition: border-color 0.2s; text-decoration: none; }
+.sp5-discover-card:hover { border-color: #93c5fd; }
+.sp5-discover-icon { width: 44px; height: 44px; background: #fff; border-radius: 50%; border: 1.5px solid #e2e8f0; display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 12px; }
+.sp5-discover-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+.sp5-discover-desc { font-size: 12px; color: #94a3b8; margin-bottom: 10px; }
+.sp5-discover-link { font-size: 12px; color: #2563eb; font-weight: 600; }
+
+/* Profile card */
+.sp5-profile-card { background: #fff; border-radius: 16px; border: 1px solid #e2e8f0; padding: 22px; margin-bottom: 18px; }
+.sp5-profile-row { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.sp5-profile-avatar { width: 48px; height: 48px; border-radius: 12px; background: linear-gradient(135deg, #2563eb, #1d4ed8); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 16px; }
+.sp5-profile-name { font-weight: 700; font-size: 15px; }
+.sp5-profile-country { font-size: 12px; color: #94a3b8; }
+.sp5-profile-field { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid #f1f5f9; font-size: 13px; }
+.sp5-profile-field:last-of-type { border-bottom: none; }
+.sp5-profile-field-label { color: #94a3b8; }
+.sp5-profile-field-val { font-weight: 600; text-align: right; max-width: 160px; word-break: break-all; font-size: 12px; }
+.sp5-edit-btn { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; padding: 10px; border: 1.5px solid #e2e8f0; border-radius: 9px; font-size: 13px; font-weight: 600; color: #374151; background: #fff; cursor: pointer; margin-top: 14px; transition: all 0.2s; }
+.sp5-edit-btn:hover { border-color: #2563eb; color: #2563eb; }
+
+/* Chart */
+.sp5-chart-card { background: #fff; border-radius: 16px; border: 1px solid #e2e8f0; padding: 22px; }
+.sp5-chart-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+.sp5-chart-sub { font-size: 12px; color: #94a3b8; margin-bottom: 18px; }
+.sp5-bar-chart { display: flex; align-items: flex-end; gap: 8px; height: 90px; margin-bottom: 8px; }
+.sp5-bar { flex: 1; border-radius: 6px 6px 0 0; background: linear-gradient(to top, #2563eb, #60a5fa); min-width: 0; }
+.sp5-bar-labels { display: flex; gap: 8px; }
+.sp5-bar-label { flex: 1; text-align: center; font-size: 10px; color: #94a3b8; }
+.sp5-chart-total { display: flex; justify-content: space-between; align-items: center; padding-top: 14px; border-top: 1px solid #f1f5f9; margin-top: 12px; font-size: 13px; }
+.sp5-chart-total-val { font-weight: 800; color: #16a34a; }
+
+/* Order history */
+.sp5-orders-card { background: #fff; border-radius: 16px; border: 1px solid #e2e8f0; overflow: hidden; }
+.sp5-orders-head { display: flex; align-items: center; justify-content: space-between; padding: 18px 22px; border-bottom: 1px solid #f1f5f9; }
+.sp5-orders-title { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+table.sp5-table { width: 100%; border-collapse: collapse; }
+table.sp5-table th { background: #f8fafc; text-align: left; padding: 12px 18px; font-size: 11px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid #f1f5f9; }
+table.sp5-table td { padding: 14px 18px; font-size: 13px; border-bottom: 1px solid #f8fafc; }
+table.sp5-table tr:last-child td { border-bottom: none; }
+table.sp5-table tr:hover td { background: #fafafa; }
+.sp5-order-id { font-family: monospace; font-size: 12px; color: #94a3b8; }
+.sp5-order-product { font-weight: 600; }
+.sp5-order-amount { font-weight: 700; }
+.sp5-order-status { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; color: #166534; background: #f0fdf4; padding: 4px 10px; border-radius: 999px; border: 1px solid #bbf7d0; }
+.sp5-order-dl { display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; border: 1px solid #e2e8f0; border-radius: 7px; font-size: 12px; font-weight: 600; color: #374151; transition: all 0.2s; text-decoration: none; }
+.sp5-order-dl:hover { border-color: #2563eb; color: #2563eb; background: #eff6ff; }
+.sp5-muted { color: #94a3b8; }
+
+@media (max-width: 1000px) { .sp5-content-grid { grid-template-columns: 1fr; } }
+@media (max-width: 700px) {
+  .sp5-stats { grid-template-columns: 1fr 1fr; }
+  .sp5-products-grid { grid-template-columns: 1fr; }
+  .sp5-header-inner { flex-direction: column; align-items: flex-start; }
+  .sp5-table-hide { display: none; }
+}
+</style>
+
+<div class="sp5-wrap">
+  <div class="sp5-header">
+    <div class="sp5-header-inner">
+      <div class="sp5-user-row">
+        <!-- Replace initials and name with WordPress user data -->
+        <!-- <?php $user = wp_get_current_user(); ?> -->
+        <div class="sp5-avatar">AH</div>
+        <div>
+          <div class="sp5-user-name">Welcome back, Amina!</div>
+          <!-- Replace with: <?php echo esc_html($user->user_email); ?> -->
+          <div class="sp5-user-meta">amina.hassan@example.so · Member since January 2024</div>
+        </div>
+      </div>
+      <a href="YOUR-PRODUCTS-URL" class="sp5-btn-outline">🛍️ Browse Products</a>
+    </div>
+  </div>
+
+  <div class="sp5-main">
+
+    <!-- Stats -->
+    <div class="sp5-stats">
+      <!-- Replace values with WooCommerce query: total spent, products purchased, downloads, member since -->
+      <div class="sp5-stat-card sp5-sc-blue">
+        <div class="sp5-stat-icon">💳</div>
+        <div class="sp5-stat-val">$121</div>
+        <div class="sp5-stat-label">Total Spent</div>
+        <div class="sp5-stat-sub">Across 4 orders</div>
+      </div>
+      <div class="sp5-stat-card sp5-sc-green">
+        <div class="sp5-stat-icon">📦</div>
+        <div class="sp5-stat-val">4</div>
+        <div class="sp5-stat-label">Products Owned</div>
+        <div class="sp5-stat-sub">Digital products</div>
+      </div>
+      <div class="sp5-stat-card sp5-sc-violet">
+        <div class="sp5-stat-icon">⬇️</div>
+        <div class="sp5-stat-val">12</div>
+        <div class="sp5-stat-label">Downloads</div>
+        <div class="sp5-stat-sub">Files downloaded</div>
+      </div>
+      <div class="sp5-stat-card sp5-sc-amber">
+        <div class="sp5-stat-icon">📅</div>
+        <div class="sp5-stat-val">Jan '24</div>
+        <div class="sp5-stat-label">Member Since</div>
+        <div class="sp5-stat-sub">Active member</div>
+      </div>
+    </div>
+
+    <!-- Content grid -->
+    <div class="sp5-content-grid">
+      <!-- Left: Products -->
+      <div>
+        <div class="sp5-section-title">
+          📦 My Products
+          <span class="sp5-section-count">3 products</span>
+        </div>
+        <div class="sp5-products-grid">
+          <!-- Repeat this block for each purchased product -->
+          <!-- Replace with WooCommerce: foreach ($customer_orders as $order) { ... } -->
+          <div class="sp5-prod-card">
+            <div class="sp5-prod-thumb sp5-thumb-blue">🎨</div>
+            <div class="sp5-prod-body">
+              <div style="display:flex;justify-content:space-between;align-items:start;gap:8px;margin-bottom:6px;">
+                <div class="sp5-prod-name">Premium UI Kit</div>
+                <span class="sp5-paid-badge">✓ Paid</span>
+              </div>
+              <div class="sp5-prod-date">Jun 01, 2026</div>
+              <div class="sp5-prod-footer">
+                <div class="sp5-prod-price">$29 USD</div>
+                <a href="YOUR-DOWNLOAD-URL-1" class="sp5-prod-dl-btn">⬇️ Download</a>
+              </div>
+            </div>
+          </div>
+          <div class="sp5-prod-card">
+            <div class="sp5-prod-thumb sp5-thumb-green">🚀</div>
+            <div class="sp5-prod-body">
+              <div style="display:flex;justify-content:space-between;align-items:start;gap:8px;margin-bottom:6px;">
+                <div class="sp5-prod-name">Startup Template Pack</div>
+                <span class="sp5-paid-badge">✓ Paid</span>
+              </div>
+              <div class="sp5-prod-date">May 28, 2026</div>
+              <div class="sp5-prod-footer">
+                <div class="sp5-prod-price">$49 USD</div>
+                <a href="YOUR-DOWNLOAD-URL-2" class="sp5-prod-dl-btn">⬇️ Download</a>
+              </div>
+            </div>
+          </div>
+          <div class="sp5-prod-card">
+            <div class="sp5-prod-thumb sp5-thumb-purple">✦</div>
+            <div class="sp5-prod-body">
+              <div style="display:flex;justify-content:space-between;align-items:start;gap:8px;margin-bottom:6px;">
+                <div class="sp5-prod-name">Icon Library Pro</div>
+                <span class="sp5-paid-badge">✓ Paid</span>
+              </div>
+              <div class="sp5-prod-date">May 15, 2026</div>
+              <div class="sp5-prod-footer">
+                <div class="sp5-prod-price">$19 USD</div>
+                <a href="YOUR-DOWNLOAD-URL-3" class="sp5-prod-dl-btn">⬇️ Download</a>
+              </div>
+            </div>
+          </div>
+          <a href="YOUR-PRODUCTS-URL" class="sp5-discover-card">
+            <div class="sp5-discover-icon">🛍️</div>
+            <div class="sp5-discover-title">Discover More</div>
+            <div class="sp5-discover-desc">Explore our full product catalog</div>
+            <span class="sp5-discover-link">Browse all →</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Profile + Chart -->
+      <div>
+        <div class="sp5-profile-card">
+          <div class="sp5-section-title" style="margin-bottom:14px;">👤 Profile</div>
+          <div class="sp5-profile-row">
+            <div class="sp5-profile-avatar">AH</div>
+            <div>
+              <div class="sp5-profile-name">Amina Hassan</div>
+              <div class="sp5-profile-country">Somalia</div>
+            </div>
+          </div>
+          <!-- Replace with WordPress user fields -->
+          <div class="sp5-profile-field"><span class="sp5-profile-field-label">Email</span><span class="sp5-profile-field-val">amina.hassan@example.so</span></div>
+          <div class="sp5-profile-field"><span class="sp5-profile-field-label">Country</span><span class="sp5-profile-field-val">Somalia</span></div>
+          <div class="sp5-profile-field"><span class="sp5-profile-field-label">Member since</span><span class="sp5-profile-field-val">January 2024</span></div>
+          <button class="sp5-edit-btn" onclick="window.location='YOUR-PROFILE-EDIT-URL'">⚙️ Edit Profile</button>
+        </div>
+
+        <div class="sp5-chart-card">
+          <div class="sp5-chart-title">📊 Spending Overview</div>
+          <div class="sp5-chart-sub">Last 6 months</div>
+          <div class="sp5-bar-chart">
+            <div class="sp5-bar" style="height:30%"></div>
+            <div class="sp5-bar" style="height:60%"></div>
+            <div class="sp5-bar" style="height:20%"></div>
+            <div class="sp5-bar" style="height:80%"></div>
+            <div class="sp5-bar" style="height:45%"></div>
+            <div class="sp5-bar" style="height:100%"></div>
+          </div>
+          <div class="sp5-bar-labels">
+            <div class="sp5-bar-label">Jan</div><div class="sp5-bar-label">Feb</div><div class="sp5-bar-label">Mar</div><div class="sp5-bar-label">Apr</div><div class="sp5-bar-label">May</div><div class="sp5-bar-label">Jun</div>
+          </div>
+          <div class="sp5-chart-total">
+            <span class="sp5-muted">Total</span>
+            <span class="sp5-chart-total-val">↑ $121 USD</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Order History -->
+    <div>
+      <div class="sp5-section-title">📄 Order History <span class="sp5-section-count">4 orders</span></div>
+      <div class="sp5-orders-card">
+        <div style="overflow-x:auto;">
+          <table class="sp5-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Product</th>
+                <th class="sp5-table-hide">Gateway</th>
+                <th class="sp5-table-hide">Date</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Replace rows with WooCommerce order loop -->
+              <!-- <?php foreach($orders as $order): ?> -->
+              <tr>
+                <td><span class="sp5-order-id">ord-001</span></td>
+                <td><span class="sp5-order-product">Premium UI Kit</span></td>
+                <td class="sp5-table-hide sp5-muted">Waafi</td>
+                <td class="sp5-table-hide sp5-muted">🕐 Jun 01, 2026</td>
+                <td><span class="sp5-order-amount">$29</span></td>
+                <td><span class="sp5-order-status">✓ Paid</span></td>
+                <td><a href="YOUR-DOWNLOAD-URL-1" class="sp5-order-dl">⬇️ Download</a></td>
+              </tr>
+              <tr>
+                <td><span class="sp5-order-id">ord-002</span></td>
+                <td><span class="sp5-order-product">Startup Template Pack</span></td>
+                <td class="sp5-table-hide sp5-muted">Edahab</td>
+                <td class="sp5-table-hide sp5-muted">🕐 May 28, 2026</td>
+                <td><span class="sp5-order-amount">$49</span></td>
+                <td><span class="sp5-order-status">✓ Paid</span></td>
+                <td><a href="YOUR-DOWNLOAD-URL-2" class="sp5-order-dl">⬇️ Download</a></td>
+              </tr>
+              <tr>
+                <td><span class="sp5-order-id">ord-003</span></td>
+                <td><span class="sp5-order-product">Icon Library Pro</span></td>
+                <td class="sp5-table-hide sp5-muted">Sahal</td>
+                <td class="sp5-table-hide sp5-muted">🕐 May 15, 2026</td>
+                <td><span class="sp5-order-amount">$19</span></td>
+                <td><span class="sp5-order-status">✓ Paid</span></td>
+                <td><a href="YOUR-DOWNLOAD-URL-3" class="sp5-order-dl">⬇️ Download</a></td>
+              </tr>
+              <tr>
+                <td><span class="sp5-order-id">ord-004</span></td>
+                <td><span class="sp5-order-product">Motion Animation Kit</span></td>
+                <td class="sp5-table-hide sp5-muted">Waafi</td>
+                <td class="sp5-table-hide sp5-muted">🕐 Apr 20, 2026</td>
+                <td><span class="sp5-order-amount">$24</span></td>
+                <td><span class="sp5-order-status">✓ Paid</span></td>
+                <td><a href="YOUR-DOWNLOAD-URL-4" class="sp5-order-dl">⬇️ Download</a></td>
+              </tr>
+              <!-- <?php endforeach; ?> -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
