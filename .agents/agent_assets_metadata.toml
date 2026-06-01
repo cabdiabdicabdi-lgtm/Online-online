@@ -6,3 +6,9 @@ id = "6izcaQp1_CnflLcP-gZoe"
 uri = "file://wordpress-export/sifalopay-wordpress-templates.zip"
 type = "unspecified"
 title = "SifaloPay WordPress Templates (5 pages + guide)"
+
+[[outputs]]
+id = "7N0LuVOHgDjJSG7DZaheE"
+uri = "file://wordpress-export/sifalopay-design-system.zip"
+type = "unspecified"
+title = "SifaloPay Design System — sifalopay-design-system.css"
